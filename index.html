@@ -155,10 +155,55 @@ section{padding:86px 0}.sec-head{display:grid;grid-template-columns:.9fr 1.1fr;g
 .rules{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.rule{border:1px solid var(--line);background:linear-gradient(180deg,var(--night),rgba(7,13,23,.8));padding:24px;position:relative}.rule .flag{font:600 .58rem/1 'JetBrains Mono',monospace;color:var(--cyan);letter-spacing:.12em;display:block;margin-bottom:21px}.rule h3{font-size:1rem;margin-bottom:8px}.rule p{color:var(--muted);font-size:.9rem}.rule:after{content:"";position:absolute;left:24px;right:24px;bottom:0;height:1px;background:linear-gradient(90deg,var(--cyan2),transparent);opacity:.45}
 
 /* steps */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:step}.step{border:1px solid var(--line);background:#0B1524;padding:23px;position:relative}.step:before{counter-increment:step;content:"0" counter(step);display:block;font:700 .72rem/1 'Orbitron',sans-serif;color:var(--amber);margin-bottom:18px}.step h3{font-size:1rem;margin-bottom:8px}.step p{color:var(--muted);font-size:.9rem}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:step}.step{border:1px solid var(--line);background:#0B1524;padding:23px;position:relative}.step:before{counter-increment:step;content:"0" counter(step);display:block;font:700 .72rem/1 'Orbitron',sans-serif;color:var(--amber);margin-bottom:18px}.step h3{font-size:1rem;margin-bottom:8px}.step p{color:var(--muted);font-size:.9rem}.step p a{color:var(--cyan);text-decoration:none;border-bottom:1px solid rgba(0,239,255,.28)}.step p a:hover{border-color:var(--cyan)}
 
 /* final */
 .final{border:1px solid #2B4568;background:radial-gradient(circle at 50% 0,rgba(66,242,230,.1),transparent 45%),linear-gradient(180deg,#0D1A2B,#08111F);padding:64px 28px;text-align:center;position:relative;overflow:hidden}.final:before,.final:after{content:"";position:absolute;top:0;width:24%;height:1px;background:linear-gradient(90deg,transparent,var(--cyan))}.final:before{left:0}.final:after{right:0;transform:scaleX(-1)}.final .kicker{font:500 .6rem/1 'JetBrains Mono',monospace;color:var(--cyan2);letter-spacing:.2em;margin-bottom:18px}.final h2{font:700 clamp(1.4rem,3vw,2rem)/1.35 'Orbitron',sans-serif;margin-bottom:15px}.final p{max-width:47ch;margin:0 auto 28px;color:var(--muted)}
+
+
+/* Android alpha install CTA */
+.install-zone{padding:34px 0 92px}
+.install-card{
+  position:relative;overflow:hidden;
+  border:1px solid #2B6074;
+  background:
+    radial-gradient(circle at 82% 0,rgba(0,239,255,.13),transparent 31rem),
+    radial-gradient(circle at 8% 100%,rgba(255,152,0,.07),transparent 24rem),
+    linear-gradient(145deg,#0C1D2C,#061019 68%,#03090E);
+  box-shadow:0 26px 78px rgba(0,0,0,.42),inset 0 0 0 1px rgba(0,239,255,.035);
+  padding:34px;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:34px;align-items:center;
+  clip-path:polygon(0 15px,15px 0,calc(100% - 15px) 0,100% 15px,100% calc(100% - 15px),calc(100% - 15px) 100%,15px 100%,0 calc(100% - 15px))
+}
+.install-card:before{content:"";position:absolute;left:0;top:0;width:38%;height:2px;background:linear-gradient(90deg,var(--cyan),transparent)}
+.install-card:after{content:"PX // ANDROID DISTRIBUTION";position:absolute;right:22px;top:17px;font:500 .52rem/1 'JetBrains Mono',monospace;letter-spacing:.16em;color:#496D7C}
+.install-kicker{font:600 .62rem/1 'JetBrains Mono',monospace;color:var(--amber);letter-spacing:.18em;text-transform:uppercase;margin-bottom:15px}
+.install-card h2{font:800 clamp(1.55rem,3vw,2.45rem)/1.16 'Orbitron',sans-serif;letter-spacing:-.02em;max-width:19ch;margin-bottom:15px}
+.install-card h2 span{color:var(--cyan)}
+.install-copy{color:var(--muted);max-width:67ch;font-size:1rem}
+.install-copy strong{color:var(--ink);font-weight:600}
+.install-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.install-chip{border:1px solid var(--line);background:rgba(6,16,25,.68);padding:7px 9px;font:500 .55rem/1 'JetBrains Mono',monospace;letter-spacing:.09em;color:var(--muted)}
+.install-chip b{color:var(--cyan);font-weight:500}
+.install-action{min-width:320px;text-align:center}
+.install-btn{
+  width:100%;min-height:64px;padding:18px 24px;
+  background:var(--cyan);color:var(--void);
+  box-shadow:0 4px 0 var(--cyan2),0 0 32px rgba(0,239,255,.13);
+  font:800 .82rem/1 'Orbitron',sans-serif;letter-spacing:.025em
+}
+.install-btn:hover{transform:translateY(1px);box-shadow:0 2px 0 var(--cyan2),0 0 32px rgba(0,239,255,.15)}
+.install-sub{margin-top:13px;font:500 .58rem/1.55 'JetBrains Mono',monospace;color:var(--faint)}
+.install-sub b{color:var(--amber);font-weight:500}
+.install-secondary{display:inline-block;margin-top:12px;color:var(--muted);font:600 .58rem/1 'JetBrains Mono',monospace;text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:3px}
+.install-secondary:hover{color:var(--cyan)}
+@media(max-width:760px){
+  .install-zone{padding:24px 0 68px}
+  .install-card{grid-template-columns:1fr;padding:26px 20px;gap:25px}
+  .install-card:after{display:none}
+  .install-action{min-width:0}
+  .install-btn{min-height:58px}
+}
 
 footer{border-top:1px solid var(--line2);padding:34px 0 52px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font:400 .65rem/1.6 'JetBrains Mono',monospace;color:var(--faint)}.foot a{text-decoration:none;color:var(--muted);border-bottom:1px solid var(--line)}.foot a:hover{color:var(--cyan)}
 .rv{opacity:0;transform:translateY(16px);transition:opacity .55s var(--ease),transform .55s var(--ease)}.rv.in{opacity:1;transform:none}
@@ -240,7 +285,7 @@ header.stuck{background:rgba(1,6,10,.88);border-color:#123247}
       <a class="link" href="#modules">Modules</a>
       <a class="link" href="#rules">Trust</a>
       <a class="link" href="#join">Alpha</a>
-      <a class="btn btn-primary" href="https://discord.gg/jMHkhtj8y">JOIN ALPHA</a>
+      <a class="btn btn-primary" href="https://appdistribution.firebase.dev/i/cfc5043ba5240457" target="_blank" rel="noopener noreferrer">INSTALL APK</a>
     </nav>
   </div>
 </header>
@@ -262,7 +307,8 @@ header.stuck{background:rgba(1,6,10,.88);border-color:#123247}
           <p class="lede">Track <strong>machine timers, land searches, craft recipes and alerts</strong> from one cockpit — so you spend less time switching tabs and more time playing Pixels.</p>
         </div>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="https://discord.gg/jMHkhtj8y">JOIN THE DISCORD</a>
+          <a class="btn btn-primary" href="https://appdistribution.firebase.dev/i/cfc5043ba5240457" target="_blank" rel="noopener noreferrer">INSTALL ANDROID ALPHA</a>
+          <a class="btn btn-ghost" href="https://discord.gg/jMHkhtj8y" target="_blank" rel="noopener noreferrer">JOIN THE DISCORD</a>
           <a class="btn btn-ghost" href="#modules">OPEN MODULE STACK</a>
           <div class="hero-note"><b>20 seats</b> · invite-only closed alpha · fan-made Pixels companion</div>
         </div>
@@ -311,6 +357,32 @@ header.stuck{background:rgba(1,6,10,.88);border-color:#123247}
     </div>
   </div>
 
+
+  <section class="install-zone" id="install">
+    <div class="wrap">
+      <div class="install-card rv">
+        <div>
+          <div class="install-kicker">PX Companion / Android Alpha</div>
+          <h2>Install the <span>current PX build</span>.</h2>
+          <p class="install-copy">
+            The Android alpha is distributed through <strong>Firebase App Distribution</strong>.
+            Use this official PX install route to access the current tester build, then return here or to Discord for release notes and feedback.
+          </p>
+          <div class="install-chips" aria-label="Android alpha distribution details">
+            <span class="install-chip"><b>ANDROID</b> · ALPHA</span>
+            <span class="install-chip"><b>FIREBASE</b> · APP DISTRIBUTION</span>
+            <span class="install-chip"><b>PX</b> · OFFICIAL INSTALL ROUTE</span>
+          </div>
+        </div>
+        <div class="install-action">
+          <a class="btn install-btn" href="https://appdistribution.firebase.dev/i/cfc5043ba5240457" target="_blank" rel="noopener noreferrer">INSTALL PX COMPANION</a>
+          <div class="install-sub"><b>EXTERNAL INSTALLER</b><br>Opens Firebase App Distribution in a new tab.</div>
+          <a class="install-secondary" href="https://discord.gg/jMHkhtj8y" target="_blank" rel="noopener noreferrer">Need help? Open PX Discord</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="modules">
     <div class="wrap">
       <div class="sec-head rv">
@@ -337,7 +409,7 @@ header.stuck{background:rgba(1,6,10,.88);border-color:#123247}
       <div class="rules">
         <article class="rule rv"><span class="flag">READ_ONLY</span><h3>It never plays for you</h3><p>No auto-clicking, scripted actions or automated gameplay. PX reads, times, organizes and notifies. You still play.</p></article>
         <article class="rule rv"><span class="flag">USERNAMES: NONE</span><h3>Your name stays yours</h3><p>No player usernames are collected or stored. Land index data stays separated from the identity of the player who saw it.</p></article>
-        <article class="rule rv"><span class="flag">SIGNED_BUILDS</span><h3>You know what you install</h3><p>Alpha builds are versioned and signed, with release details shared through the official PX alpha channel so testers can verify exactly what they are installing.</p></article>
+        <article class="rule rv"><span class="flag">SIGNED_BUILDS</span><h3>You know what you install</h3><p>The Android alpha is distributed through Firebase App Distribution. Use only the official PX install route shown on this page so you know exactly where your build comes from.</p></article>
       </div>
     </div>
   </section>
@@ -345,16 +417,16 @@ header.stuck{background:rgba(1,6,10,.88);border-color:#123247}
   <section id="join">
     <div class="wrap">
       <div class="sec-head rv"><div><span class="sec-tag">PX / Closed alpha</span><h2>Get in. Break it. Make it better.</h2></div><p class="sec-copy">The alpha stays small so each bug report and feature request can shape the next build instead of disappearing into a giant queue.</p></div>
-      <div class="steps"><article class="step rv"><h3>Ask in Discord</h3><p>Join the server and ask for alpha access. A tiny group keeps feedback practical and fast.</p></article><article class="step rv"><h3>Receive access</h3><p>Get your personal access details and the current installation path for the active build.</p></article><article class="step rv"><h3>Play &amp; report</h3><p>Run Pixels through PX Companion, use the cockpit normally and report what feels wrong, slow or missing.</p></article></div>
+      <div class="steps"><article class="step rv"><h3>Open the installer</h3><p>Use the official <a href="https://appdistribution.firebase.dev/i/cfc5043ba5240457" target="_blank" rel="noopener noreferrer">Firebase App Distribution link</a> to access the Android alpha.</p></article><article class="step rv"><h3>Install the current build</h3><p>Follow the Firebase tester flow and install the active PX Companion build on your Android device.</p></article><article class="step rv"><h3>Play &amp; report</h3><p>Use PX Companion normally, then send bugs and feature feedback through <a href="https://discord.gg/jMHkhtj8y" target="_blank" rel="noopener noreferrer">Discord</a>.</p></article></div>
     </div>
   </section>
 
   <section>
-    <div class="wrap"><div class="final rv"><div class="kicker">PX COMPANION · ALPHA</div><h2>ONE GAME.<br>ONE COCKPIT.</h2><p>Timers when machines finish. A Bible when you forget a recipe. A radar when you need the right land. PX stays close; the game stays center stage.</p><a class="btn btn-primary" href="https://discord.gg/jMHkhtj8y">JOIN THE DISCORD</a></div></div>
+    <div class="wrap"><div class="final rv"><div class="kicker">PX COMPANION · ALPHA</div><h2>ONE GAME.<br>ONE COCKPIT.</h2><p>Timers when machines finish. A Bible when you forget a recipe. A radar when you need the right land. PX stays close; the game stays center stage.</p><div class="hero-actions" style="justify-content:center"><a class="btn btn-primary" href="https://appdistribution.firebase.dev/i/cfc5043ba5240457" target="_blank" rel="noopener noreferrer">INSTALL ANDROID ALPHA</a><a class="btn btn-ghost" href="https://discord.gg/jMHkhtj8y" target="_blank" rel="noopener noreferrer">JOIN THE DISCORD</a></div></div></div>
   </section>
 </main>
 
-<footer><div class="wrap foot"><p>PX Companion — fan-made companion app. Not affiliated with or endorsed by Pixels.</p><p><a href="https://discord.gg/jMHkhtj8y">Discord</a></p></div></footer>
+<footer><div class="wrap foot"><p>PX Companion — fan-made companion app. Not affiliated with or endorsed by Pixels.</p><p><a href="https://appdistribution.firebase.dev/i/cfc5043ba5240457" target="_blank" rel="noopener noreferrer">Install Android Alpha</a> · <a href="https://discord.gg/jMHkhtj8y" target="_blank" rel="noopener noreferrer">Discord</a></p></div></footer>
 
 <script>
 (function(){
